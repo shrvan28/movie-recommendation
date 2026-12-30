@@ -17,7 +17,7 @@ def _default_api_base() -> str:
         pass
     # Use local FastAPI when running locally, Render backend on Streamlit Cloud
     if os.path.exists("/mount/src"):
-        return "https://movie-rec-466x.onrender.com"
+        return "https://movie-recommendation-fdiq.onrender.com"
     return "http://127.0.0.1:8000"
 
 
