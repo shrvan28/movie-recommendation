@@ -5,7 +5,23 @@ import streamlit as st
 # =============================
 # CONFIG
 # =============================
-API_BASE = os.getenv("API_BASE", "http://127.0.0.1:8000")
+def _default_api_base() -> str:
+    env_url = os.getenv("API_BASE")
+    if env_url:
+        return env_url.rstrip("/")
+    try:
+        secret_url = st.secrets.get("API_BASE")
+        if secret_url:
+            return str(secret_url).rstrip("/")
+    except Exception:
+        pass
+    # Use local FastAPI when running locally, Render backend on Streamlit Cloud
+    if os.path.exists("/mount/src"):
+        return "https://movie-rec-466x.onrender.com"
+    return "http://127.0.0.1:8000"
+
+
+API_BASE = _default_api_base()
 TMDB_IMG = "https://image.tmdb.org/t/p/w500"
 
 st.set_page_config(page_title="Movie Recommender", page_icon="🎬", layout="wide")
